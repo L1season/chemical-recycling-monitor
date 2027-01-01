@@ -102,8 +102,8 @@ let DATA={"title": "化工废旧原料回收监控", "snapshotNote": "每日北�
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FOCUS=["废溶剂","树脂","染料","油漆油墨"];
-$("#upd").textContent="数据更新 "+DATA.leadsAsOfBeijing+"（北京时间）· 每日 08:30 自动更新";
-function setFoot(){$("#foot").innerHTML="更新于 "+esc(DATA.generatedAtBeijing||DATA.leadsAsOfBeijing)+"（北京时间）。系统每日 08:30 自动巡检更新；重新刷新本页即可。信息来自公开渠道整理。"}setFoot();
+$("#upd").textContent="数据更新 "+DATA.leadsAsOfBeijing+"（北京时间）· 每日 09:05 自动更新";
+function setFoot(){$("#foot").innerHTML="更新于 "+esc(DATA.generatedAtBeijing||DATA.leadsAsOfBeijing)+"（北京时间）。系统每日 09:05 自动巡检更新；重新刷新本页即可。信息来自公开渠道整理。"}setFoot();
 let leads=DATA.leads,companies=DATA.companies;
 $("#stats").innerHTML=[[leads.length,"条线索"],[leads.filter(l=>l.type==="处置需求").length,"条处置需求"],[companies.length,"家企业"],[companies.filter(c=>c.kind==="回收处置企业").length,"家回收处置企业"]]
 .map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
@@ -147,11 +147,11 @@ function switchView(v){$$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v
  ["leads","companies","sources"].forEach(x=>$("#view-"+x).hidden=x!==v)}
 $$(".tab").forEach(t=>t.onclick=()=>switchView(t.dataset.view));
 renderLeads();renderCompanies();
-$("#refreshBtn").onclick=()=>{leadType="";$$("#view-leads .chip").forEach(x=>x.classList.toggle("on",x.dataset.type===""));$("#leadFocus").value="";$("#leadProv").value="";$("#leadQ").value="";const b=$("#refreshBtn");b.disabled=true;b.textContent="↻ 刷新中…";fetch("data.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.leads&&d.companies){DATA=d;leads=d.leads;companies=d.companies;$("#upd").textContent="数据更新 "+d.leadsAsOfBeijing+"（北京时间）· 每日 08:30 自动更新";renderLeads();renderCompanies();setFoot();}}).catch(()=>{}).finally(()=>{b.disabled=false;b.textContent="↻ 刷新";});};
+$("#refreshBtn").onclick=()=>{leadType="";$$("#view-leads .chip").forEach(x=>x.classList.toggle("on",x.dataset.type===""));$("#leadFocus").value="";$("#leadProv").value="";$("#leadQ").value="";const b=$("#refreshBtn");b.disabled=true;b.textContent="↻ 刷新中…";fetch("data.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.leads&&d.companies){DATA=d;leads=d.leads;companies=d.companies;$("#upd").textContent="数据更新 "+d.leadsAsOfBeijing+"（北京时间）· 每日 09:05 自动更新";renderLeads();renderCompanies();setFoot();}}).catch(()=>{}).finally(()=>{b.disabled=false;b.textContent="↻ 刷新";});};
 fetch("data.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!d.leads||!d.companies)return;
  DATA=d;leads=d.leads;companies=d.companies;
- $("#upd").textContent="数据更新 "+d.leadsAsOfBeijing+"（北京时间）· 每日 08:30 自动更新";
+ $("#upd").textContent="数据更新 "+d.leadsAsOfBeijing+"（北京时间）· 每日 09:05 自动更新";
  $("#stats").innerHTML=[[leads.length,"条线索"],[leads.filter(l=>l.type==="处置需求").length,"条处置需求"],[companies.length,"家企业"],[companies.filter(c=>c.kind==="回收处置企业").length,"家回收处置企业"]].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
  $("#focusCards").innerHTML=FOCUS.map(f=>{const n=leads.filter(l=>l.focus===f).length,c=companies.filter(x=>x.focus===f).length;return `<button class="fcard" data-focus="${f}"><b>★ ${f}</b><span>重点品类 · 线索 ${n} 条 · 企业 ${c} 家，点击筛选</span></button>`}).join("");
  $$(".fcard").forEach(b=>b.onclick=()=>{switchView("leads");$("#leadFocus").value=b.dataset.focus;renderLeads();window.scrollTo({top:$("#view-leads").offsetTop-90,behavior:"smooth"})});
