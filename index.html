@@ -41,6 +41,7 @@ footer{color:#86868b;font-size:13px;text-align:center;padding:26px 20px 40px;lin
 .empty{color:#6e6e73;text-align:center;padding:50px 0}
 .count{color:#6e6e73;font-size:13px;margin:0 0 12px}
 @media(max-width:560px){.hero h2{font-size:27px}.grid{grid-template-columns:1fr}}
+#refreshBtn{appearance:none;border:1px solid #d2d2d7;background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;color:#1d1d1f}#refreshBtn:active{transform:scale(.96)}#refreshBtn:disabled{opacity:.5}
 </style></head><body>
 <header><div class="wrap">
 <div class="hbar"><h1>化工废旧原料回收监控</h1><span class="sub" id="upd"></span></div>
@@ -64,6 +65,7 @@ footer{color:#86868b;font-size:13px;text-align:center;padding:26px 20px 40px;lin
 <button class="chip" data-type="回收服务商">回收服务商</button>
 <select id="leadFocus"><option value="">全部品类</option><option>废溶剂</option><option>树脂</option><option>染料</option><option>油漆油墨</option></select>
 <select id="leadProv"><option value="">全部省份</option></select>
+<button id="refreshBtn" type="button" title="重新拉取最新数据">↻ 刷新</button>
 <input id="leadQ" type="search" placeholder="搜索企业、物料、地区…">
 </div>
 <p class="count" id="leadCount"></p>
@@ -145,6 +147,7 @@ function switchView(v){$$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v
  ["leads","companies","sources"].forEach(x=>$("#view-"+x).hidden=x!==v)}
 $$(".tab").forEach(t=>t.onclick=()=>switchView(t.dataset.view));
 renderLeads();renderCompanies();
+$("#refreshBtn").onclick=()=>{const b=$("#refreshBtn");b.disabled=true;b.textContent="↻ 刷新中…";fetch("data.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.leads&&d.companies){DATA=d;leads=d.leads;companies=d.companies;$("#upd").textContent="数据更新 "+d.leadsAsOfBeijing+"（北京时间）· 每日 08:30 自动更新";renderLeads();renderCompanies();setFoot();}}).catch(()=>{}).finally(()=>{b.disabled=false;b.textContent="↻ 刷新";});};
 fetch("data.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!d.leads||!d.companies)return;
  DATA=d;leads=d.leads;companies=d.companies;
