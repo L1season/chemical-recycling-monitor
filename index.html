@@ -147,7 +147,7 @@ function switchView(v){$$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v
  ["leads","companies","sources"].forEach(x=>$("#view-"+x).hidden=x!==v)}
 $$(".tab").forEach(t=>t.onclick=()=>switchView(t.dataset.view));
 renderLeads();renderCompanies();
-$("#refreshBtn").onclick=()=>{const b=$("#refreshBtn");b.disabled=true;b.textContent="↻ 刷新中…";fetch("data.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.leads&&d.companies){DATA=d;leads=d.leads;companies=d.companies;$("#upd").textContent="数据更新 "+d.leadsAsOfBeijing+"（北京时间）· 每日 08:30 自动更新";renderLeads();renderCompanies();setFoot();}}).catch(()=>{}).finally(()=>{b.disabled=false;b.textContent="↻ 刷新";});};
+$("#refreshBtn").onclick=()=>{leadType="";$$("#view-leads .chip").forEach(x=>x.classList.toggle("on",x.dataset.type===""));$("#leadFocus").value="";$("#leadProv").value="";$("#leadQ").value="";const b=$("#refreshBtn");b.disabled=true;b.textContent="↻ 刷新中…";fetch("data.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.leads&&d.companies){DATA=d;leads=d.leads;companies=d.companies;$("#upd").textContent="数据更新 "+d.leadsAsOfBeijing+"（北京时间）· 每日 08:30 自动更新";renderLeads();renderCompanies();setFoot();}}).catch(()=>{}).finally(()=>{b.disabled=false;b.textContent="↻ 刷新";});};
 fetch("data.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!d.leads||!d.companies)return;
  DATA=d;leads=d.leads;companies=d.companies;
