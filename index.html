@@ -101,7 +101,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FOCUS=["废溶剂","树脂","染料","油漆油墨"];
 $("#upd").textContent="数据更新 "+DATA.leadsAsOfBeijing+"（北京时间）· 每日 08:30 自动更新";
-$("#foot").innerHTML="";
+$("#foot").innerHTML="本页为静态快照，更新于 2027-01-01 23:07（北京时间）。源系统每日 08:30 自动巡检更新；需要新版快照时重新刷新本页即可。信息来自公开渠道整理。";
 let leads=DATA.leads,companies=DATA.companies;
 $("#stats").innerHTML=[[leads.length,"条线索"],[leads.filter(l=>l.type==="处置需求").length,"条处置需求"],[companies.length,"家企业"],[companies.filter(c=>c.kind==="回收处置企业").length,"家回收处置企业"]]
 .map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
